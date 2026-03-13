@@ -1,0 +1,9 @@
+# FlexiStudy Git Ignore
+config.js
+.env
+.debug
+node_modules/
+.DS_Store
+*.png
+*.webp
+*.log

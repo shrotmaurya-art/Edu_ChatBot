@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FlexiStudy - Your AI-powered educational assistant for science, math, programming, history, geography, physics, and biology.">
+    <title>FlexiStudy - Educational AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="4" width="18" height="24" rx="2" stroke="currentColor" stroke-width="2.2"/>
+                    <rect x="11" y="4" width="18" height="24" rx="2" stroke="currentColor" stroke-width="2.2" fill="var(--bg-primary)"/>
+                    <line x1="15" y1="10" x2="25" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="15" y1="14" x2="25" y2="14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="15" y1="18" x2="22" y2="18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-text">FlexiStudy</span>
+            </div>
+            <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Chat
+        </button>
+
+        <div class="subject-chips" id="subjectChips">
+            <button class="chip active" data-subject="all">All</button>
+            <button class="chip" data-subject="science">🔬 Science</button>
+            <button class="chip" data-subject="math">📐 Math</button>
+            <button class="chip" data-subject="programming">💻 Code</button>
+            <button class="chip" data-subject="history">📜 History</button>
+            <button class="chip" data-subject="geography">🌍 Geography</button>
+            <button class="chip" data-subject="physics">⚛️ Physics</button>
+            <button class="chip" data-subject="biology">🧬 Biology</button>
+        </div>
+
+        <div class="chat-history" id="chatHistory">
+            <h3 class="history-title">Recent Chats</h3>
+            <div class="history-list" id="historyList">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="settings-btn" id="clearHistoryBtn" title="Clear all chats">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2v2"/></svg>
+                Clear History
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Chat Area -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="menu-btn" id="menuBtn" aria-label="Open sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <h1 class="chat-title" id="chatTitle">Educational Assistant</h1>
+            </div>
+            <div class="top-bar-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Chat Messages -->
+        <div class="chat-container" id="chatContainer">
+            <div class="messages" id="messages">
+                <!-- Welcome Message -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="8" width="36" height="48" rx="4" stroke="currentColor" stroke-width="3"/>
+                            <rect x="22" y="8" width="36" height="48" rx="4" stroke="currentColor" stroke-width="3" fill="var(--bg-primary)"/>
+                            <line x1="28" y1="20" x2="50" y2="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="28" y1="28" x2="50" y2="28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="28" y1="36" x2="44" y2="36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="28" y1="44" x2="40" y2="44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h2 class="welcome-title">Welcome to FlexiStudy</h2>
+                    <p class="welcome-subtitle">Your AI-powered educational assistant. Ask me anything about science, mathematics, programming, history, geography, physics, or biology!</p>
+                    <div class="quick-prompts">
+                        <button class="quick-prompt" data-prompt="Explain the Pythagorean theorem with a diagram">
+                            <span class="qp-icon">📐</span>
+                            <span class="qp-text">Pythagorean theorem</span>
+                        </button>
+                        <button class="quick-prompt" data-prompt="How does photosynthesis work? Include a diagram">
+                            <span class="qp-icon">🌱</span>
+                            <span class="qp-text">Photosynthesis</span>
+                        </button>
+                        <button class="quick-prompt" data-prompt="Explain a for loop in Python with examples">
+                            <span class="qp-icon">💻</span>
+                            <span class="qp-text">Python for loops</span>
+                        </button>
+                        <button class="quick-prompt" data-prompt="What caused World War I?">
+                            <span class="qp-icon">📜</span>
+                            <span class="qp-text">Causes of WWI</span>
+                        </button>
+                        <button class="quick-prompt" data-prompt="Explain Newton's laws of motion with diagrams">
+                            <span class="qp-icon">⚛️</span>
+                            <span class="qp-text">Newton's Laws</span>
+                        </button>
+                        <button class="quick-prompt" data-prompt="Describe the structure of an animal cell with a diagram">
+                            <span class="qp-icon">🧬</span>
+                            <span class="qp-text">Animal Cell Structure</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <div class="input-wrapper">
+                <textarea class="message-input" id="messageInput" placeholder="Ask an educational question..." rows="1" aria-label="Message input"></textarea>
+                <button class="send-btn" id="sendBtn" aria-label="Send message" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+                </button>
+            </div>
+            <p class="input-disclaimer">FlexiStudy can only answer educational questions. Always verify important facts independently.</p>
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
